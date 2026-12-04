@@ -12,11 +12,11 @@ def export_students(students):
         "science_grade"
     ]
     with open("students.csv", "w", encoding="utf-8", newline="") as csvfile:
-        writer =csv.DictWriter(csvfile, fieldnames=headers)
+        writer = csv.DictWriter(csvfile, fieldnames=headers)
         writer.writeheader()
         for student in students:
             writer.writerow(student)
-    print ("The student list has been exported as a CSV file.")
+    print("The student list has been exported as a CSV file.")
 
 
 def import_students(students):
