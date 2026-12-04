@@ -164,6 +164,7 @@ def delete_student(students):
 
 
 def display_failing_students(students):
+    failing_student= False
     for student in students:
         if student["spanish_grade"] < 60 or student["english_grade"] < 60  or student["social_studies_grade"] < 60 or student["science_grade"] < 60:
             failing_student = True 

@@ -1,4 +1,5 @@
 import csv
+from actions import student_exists
 
 
 def export_students(students):
@@ -15,8 +16,7 @@ def export_students(students):
         writer.writeheader()
         for student in students:
             writer.writerow(student)
-print ("The student list has been exported as a CSV file.")
-
+    print ("The student list has been exported as a CSV file.")
 
 
 def import_students(students):
@@ -28,7 +28,10 @@ def import_students(students):
                 student["english_grade"] = float(student["english_grade"])
                 student["social_studies_grade"] = float(student["social_studies_grade"])      
                 student["science_grade"] = float(student["science_grade"])
-                students.append(student)
+                if not student_exists(students, student["name"], student["section"]):
+                    students.append(student)
+                else:
+                    print("Student already registered")
     except FileNotFoundError:
         print("No CSV file found.")
     return students
